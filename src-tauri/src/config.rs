@@ -44,7 +44,10 @@ impl Config {
         match serde_json::from_str(&text) {
             Ok(config) => Some(config),
             Err(err) => {
-                eprintln!("gitAutomator: {} is unreadable, starting empty: {err}", path.display());
+                // Keep the unreadable file, so the next Save doesn't destroy the Watches in it.
+                let kept = path.with_extension("json.unreadable");
+                let _ = std::fs::rename(path, &kept);
+                eprintln!("gitAutomator: {} is unreadable ({err}); kept as {}", path.display(), kept.display());
                 Some(Config::default())
             }
         }
@@ -82,7 +85,7 @@ pub fn validate(watches: Vec<WatchConfig>) -> Result<Vec<WatchConfig>, String> {
             let n = i + 1;
             let mut programs: Vec<String> = Vec::new();
             for p in w.programs.iter().map(|p| p.trim()).filter(|p| !p.is_empty()) {
-                if !programs.iter().any(|q| q.eq_ignore_ascii_case(p)) {
+                if !programs.iter().any(|q| engine::same_program(q, p)) {
                     programs.push(p.to_string());
                 }
             }

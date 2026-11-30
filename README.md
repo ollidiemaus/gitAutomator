@@ -16,7 +16,7 @@ Vocabulary is in [GLOSSARY.md](GLOSSARY.md), decisions in [docs/adr/](docs/adr/)
    gitAutomator never clones, sets up credentials or switches branches.
 2. Start gitAutomator. On the first start the options page opens: add a
    Watch, choose the Repository folder and add the Watched programs
-   (`Wow.exe`, `WowClassic.exe`, or on macOS the app's binary name; *Pick
+   (`Wow.exe`, `WowClassic.exe`, or on macOS the Watched program's binary name; *Pick
    from running programs* lists what is running now).
 3. Play. The tray menu shows each Repository's last Sync; *Sync now* Syncs by
    hand, for example after resolving a conflict. *Open log* has the full git

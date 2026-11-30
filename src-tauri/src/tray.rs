@@ -30,7 +30,7 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
 }
 
 /// Redraws the icon and the menu from the Engine's statuses.
-pub fn refresh(app: &AppHandle) {
+pub fn redraw(app: &AppHandle) {
     let Some(tray) = app.tray_by_id(TRAY) else { return };
     let statuses = app.state::<AppState>().engine.statuses();
     let (icon, template) = if statuses.iter().any(|s| s.state == SyncState::Syncing) {

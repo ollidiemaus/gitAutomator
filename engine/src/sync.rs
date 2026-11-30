@@ -138,6 +138,10 @@ impl Run<'_> {
         }
     }
 
+    fn rebase_in_progress(&mut self) -> bool {
+        self.git_path_exists("rebase-merge") || self.git_path_exists("rebase-apply")
+    }
+
     fn git_path_exists(&mut self, name: &str) -> bool {
         self.git
             .query(&["rev-parse", "--git-path", name])
@@ -182,7 +186,7 @@ impl Run<'_> {
             out = self.git.run_network(&["pull", "--rebase", "--no-autostash"]);
         }
         if !out.success {
-            if self.git_path_exists("rebase-merge") || self.git_path_exists("rebase-apply") {
+            if self.rebase_in_progress() {
                 let conflicts = self
                     .git
                     .query(&["diff", "--name-only", "--diff-filter=U"])
@@ -207,7 +211,7 @@ impl Run<'_> {
     }
 
     fn undo_rebase(&mut self) -> Result<(), SyncError> {
-        if !(self.git_path_exists("rebase-merge") || self.git_path_exists("rebase-apply")) {
+        if !self.rebase_in_progress() {
             return Ok(());
         }
         let abort = self.git.run(&["rebase", "--abort"]);

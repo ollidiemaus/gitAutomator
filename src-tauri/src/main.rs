@@ -85,7 +85,7 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
                 }
                 Event::Notify(n) => tray::notify(&handle, n),
             }
-            tray::refresh(&handle);
+            tray::redraw(&handle);
         }
     })?;
     poller::spawn(engine);
@@ -130,7 +130,7 @@ pub fn toggle_start_at_login(app: &AppHandle) {
         state.log.note(&format!("Could not save the settings: {err}"));
     }
     apply_start_at_login(app, config.start_at_login);
-    tray::refresh(app);
+    tray::redraw(app);
 }
 
 fn apply_start_at_login(app: &AppHandle, on: bool) {
@@ -195,6 +195,6 @@ fn save_watches(
     };
     config.save(&state.config_path)?;
     state.engine.set_watches(config.engine_watches());
-    tray::refresh(&app);
+    tray::redraw(&app);
     Ok(watches)
 }

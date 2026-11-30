@@ -57,6 +57,9 @@ impl EngineOptions {
 }
 
 /// What made a Sync happen.
+///
+/// The order matters: when requests collapse into one follow-up Sync, the
+/// greatest wins, so a folded-in Session start still warns "don't log in yet".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Trigger {
     /// The user asked for it.
@@ -422,6 +425,10 @@ impl Shared {
 
 /// Program names compare without case and without a trailing `.exe`, so
 /// `wow.exe`, `Wow.exe` and `Wow` are the same Watched program.
+pub fn same_program(a: &str, b: &str) -> bool {
+    normalize(a) == normalize(b)
+}
+
 fn normalize(name: &str) -> String {
     let lower = name.trim().to_lowercase();
     lower.strip_suffix(".exe").map(str::to_string).unwrap_or(lower)
