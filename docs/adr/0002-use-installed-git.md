@@ -1,0 +1,3 @@
+# Run the installed git command, not a git library
+
+Every Sync step runs the `git` command installed on the machine, with prompts switched off (`GIT_TERMINAL_PROMPT=0`) and a 60 s timeout per step. We don't use a library like `git2` or `gix`. This way git uses the user's own credentials (Git Credential Manager on Windows, Keychain or SSH on macOS), `.gitconfig` and hooks, exactly as it does from a terminal, and it behaves like `decky-git-client`, which syncs the same repositories on the Steam Deck. The cost is that git must be installed; a missing git or missing credentials show up as a Sync error, never as a prompt.
