@@ -3,9 +3,11 @@ name: CI
 # The Engine's tests run against real git on both OSes the app ships for,
 # and the app itself must still compile there.
 
+# Pushes to a pull request's branch run once, as the pull request; main runs
+# on push, so work pushed straight to main is checked too.
 on:
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request:
 
 jobs:
