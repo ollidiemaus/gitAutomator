@@ -119,8 +119,14 @@ impl World {
     pub fn with_retry_delay(retry_delay: Duration) -> World {
         isolate_git_config();
         let tmp = tempfile::tempdir().unwrap();
-        // macOS's temp folder is behind a symlink; on Windows canonicalize() adds `\\?\`.
-        let root = if cfg!(windows) { tmp.path().to_path_buf() } else { tmp.path().canonicalize().unwrap() };
+        // The temp folder as git reports it: macOS's is behind a symlink, and
+        // Windows' may be an 8.3 short path (RUNNER~1). On Windows,
+        // canonicalize() also adds a `\\?\` prefix that git doesn't use.
+        let root = tmp.path().canonicalize().unwrap();
+        let root = match root.to_str().and_then(|r| r.strip_prefix(r"\\?\")) {
+            Some(plain) => PathBuf::from(plain),
+            None => root,
+        };
         let remote = root.join("remote.git");
         let pc = root.join("pc").join("wowSettings");
         let mac = root.join("mac").join("wowSettings");

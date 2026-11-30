@@ -30,6 +30,6 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Engine tests
-        run: cargo test -p engine
+        run: cargo test -p engine --no-fail-fast
       - name: Check the app compiles
         run: cargo check -p gitautomator
