@@ -1,0 +1,37 @@
+# Rust build output (the Cargo workspace's target folder)
+/target/
+**/*.rs.bk
+*.pdb
+
+# Node: dependencies and the options page compiled from TypeScript
+/node_modules/
+/ui/*.js
+/ui/*.js.map
+*.tsbuildinfo
+npm-debug.log*
+
+# Tauri: generated schemas and the bundles a local build makes
+/src-tauri/gen/
+/src-tauri/target/
+
+# Logs and local environment
+*.log
+.env
+.env.*
+
+# OS files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# Claude Code: worktrees and machine-local settings
+/.claude/worktrees/
+/.claude/settings.local.json

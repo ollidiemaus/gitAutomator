@@ -1,0 +1,37 @@
+name: CI
+
+# The Engine's tests run against real git on both OSes the app ships for,
+# and the app itself must still compile there.
+
+# Pushes to a pull request's branch run once, as the pull request; main runs
+# on push, so work pushed straight to main is checked too.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck and build the options page
+        run: npm run build
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Engine tests
+        run: cargo test -p engine --no-fail-fast
+      - name: Check the app compiles
+        run: cargo check -p gitautomator
