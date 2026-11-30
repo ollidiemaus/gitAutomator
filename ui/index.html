@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>gitAutomator Options</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Watches</h1>
+      <p class="lead">
+        When the first Watched program of a Watch starts, and when the last one exits,
+        gitAutomator Syncs its Repository: Commit all, Pull, Push.
+      </p>
+    </header>
+
+    <main id="watches"></main>
+
+    <template id="watch-template">
+      <section class="watch">
+        <div class="watch-head">
+          <h2>Watch</h2>
+          <button type="button" class="link danger remove-watch">Remove Watch</button>
+        </div>
+
+        <label class="field">
+          <span>Repository</span>
+          <div class="row">
+            <input type="text" class="repository" readonly placeholder="No folder chosen" />
+            <button type="button" class="choose-folder">Choose folder…</button>
+          </div>
+          <small class="error repository-error" hidden></small>
+        </label>
+
+        <div class="field">
+          <span>Watched programs</span>
+          <ul class="programs"></ul>
+          <div class="row">
+            <input type="text" class="program-name" placeholder="Wow.exe" />
+            <button type="button" class="add-program">Add</button>
+          </div>
+          <div class="row">
+            <select class="running">
+              <option value="">Pick from running programs…</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Default commit message</span>
+          <input type="text" class="commit-message" />
+          <small>Placeholders: <code>{host}</code> machine name, <code>{date}</code> YYYY-MM-DD, <code>{time}</code> 24-hour HH:mm.</small>
+        </label>
+      </section>
+    </template>
+
+    <footer>
+      <button type="button" id="add-watch">Add Watch</button>
+      <span id="message" role="status"></span>
+      <button type="button" id="save" class="primary">Save</button>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

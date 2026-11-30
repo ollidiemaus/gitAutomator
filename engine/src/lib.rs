@@ -182,7 +182,10 @@ pub fn repository_root(path: &Path) -> Result<PathBuf, String> {
         });
     }
     let top = PathBuf::from(out.stdout.trim());
-    Ok(top.canonicalize().unwrap_or(top))
+    // git already resolves symlinks; on Windows canonicalize() would add a `\\?\` prefix.
+    #[cfg(windows)]
+    let top = PathBuf::from(top.to_string_lossy().replace('/', "\\"));
+    Ok(top)
 }
 
 pub struct Engine {

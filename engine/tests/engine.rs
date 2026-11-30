@@ -103,6 +103,18 @@ fn watched_programs_match_without_case_or_exe() {
 }
 
 #[test]
+fn a_folder_inside_a_checkout_is_its_repository_and_any_other_folder_is_refused() {
+    let w = World::new();
+    write(&w.pc, "WTF/Account/x.lua", "x\n");
+
+    assert_eq!(engine::repository_root(&w.pc.join("WTF").join("Account")), Ok(w.pc.clone()));
+    let outside = w.root.join("not-a-checkout");
+    std::fs::create_dir_all(&outside).unwrap();
+    let refused = engine::repository_root(&outside).unwrap_err();
+    assert!(refused.contains("is not a git checkout"), "{refused}");
+}
+
+#[test]
 fn a_game_already_running_when_the_engine_starts_gets_only_the_end_sync() {
     let w = World::new();
     w.watch(&["Wow.exe"]);

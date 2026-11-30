@@ -119,7 +119,8 @@ impl World {
     pub fn with_retry_delay(retry_delay: Duration) -> World {
         isolate_git_config();
         let tmp = tempfile::tempdir().unwrap();
-        let root = tmp.path().canonicalize().unwrap();
+        // macOS's temp folder is behind a symlink; on Windows canonicalize() adds `\\?\`.
+        let root = if cfg!(windows) { tmp.path().to_path_buf() } else { tmp.path().canonicalize().unwrap() };
         let remote = root.join("remote.git");
         let pc = root.join("pc").join("wowSettings");
         let mac = root.join("mac").join("wowSettings");
